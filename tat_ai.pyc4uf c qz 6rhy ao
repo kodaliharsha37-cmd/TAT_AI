@@ -1,0 +1,37 @@
+from colorama import Fore, init
+import time
+
+init()
+
+memory = []
+
+print(Fore.CYAN + """
+🤖 TAT AI v0.1
+One Gang. One AI. One Future.
+""")
+
+while True:
+    user = input(Fore.GREEN + "You: ")
+
+    if user.lower() == "exit":
+        print("TAT AI: Bye bro 🤝")
+        break
+
+    memory.append(user)
+
+    if "hello" in user.lower() or "hi" in user.lower():
+        reply = "Oi bro 😂 TAT AI is online!"
+
+    elif "remember" in user.lower():
+        reply = f"I remember {len(memory)} recent messages."
+
+    elif "goal" in user.lower():
+        reply = "Build TAT AI step by step 🚀"
+
+    elif "time" in user.lower():
+        reply = time.strftime("%H:%M:%S")
+
+    else:
+        reply = "Bro, I am learning. I don't know that yet."
+
+    print(Fore.BLUE + "TAT AI:", reply)
